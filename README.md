@@ -1,17 +1,20 @@
 # Historical Stock Market Performance Analysis
 Caden Capomaccio
 
-\#Overview: This project shows the historical stock market performanbce
-scross fiver publicly traded companies: Apple, Microsoft, Nvidia,
-Amazon, and JPMorgan Chase. This objective is to use what I’ve learned
-in data wrangling and visualization techniques in Python to analyze
-historical stock prices, daily returns, trading volume, and volatility
-from 2015-2025.
+## Overview
 
-\#Data Wrangling - Combining Data and Importing Data \## The five stock
-datasets are imported using pandas. A ticker column is then added to
-identify each company before combining the datasets into a single
-DataFrame.
+This project shows the historical stock market performanbce scross fiver
+publicly traded companies: Apple, Microsoft, Nvidia, Amazon, and
+JPMorgan Chase. This objective is to use what I’ve learned in data
+wrangling and visualization techniques in Python to analyze historical
+stock prices, daily returns, trading volume, and volatility from
+2015-2025.
+
+## Data Wrangling - Combining Data and Importing Data
+
+The five stock datasets are imported using pandas. A ticker column is
+then added to identify each company before combining the datasets into a
+single DataFrame.
 
 ``` python
 import pandas as pd
@@ -99,9 +102,11 @@ print(combined_data.duplicated().sum())
     Duplicate rows:
     0
 
-\#Data Cleaning \## I will convert the Date column to a datetime format,
-sort the observations by company and data, and then create additional
-variables to analyze stock performance.
+## Data Cleaning
+
+\#I will convert the Date column to a datetime format, sort the
+observations by company and data, and then create additional variables
+to analyze stock performance.
 
 ``` python
 combined_data["Date"] = pd.to_datetime(combined_data["Date"])
@@ -173,9 +178,11 @@ summary.round(3)
 
 </div>
 
-\#Data Visualization \## I will create four visualizations to compare
-the five stocks: Cumulative investment returns, average daily returns,
-stock volatility, and then the correlation between stock returns.
+## Data Visualization
+
+\#I will create four visualizations to compare the five stocks:
+Cumulative investment returns, average daily returns, stock volatility,
+and then the correlation between stock returns.
 
 ## Nvidia outperformed the other four companies between 2015-2025. The inital investment of \$100 in Nvidia grew to about \$39,000 by the end of 2025. Although the other companies also experienced some growth, Nvidias incrase demonstrates its exceptional historical performance.
 
@@ -248,17 +255,20 @@ plt.show()
 
 ![](README_files/figure-commonmark/cell-9-output-1.png)
 
-\#Conclusion: - This project used 13,830 historical stock market
-observations across five publicly traded companies from 2015-2025. I was
-able to combine multiple datasets, inspect and clean the data, create
-new variables, and create four visualizations to compare different stock
-performances. - The results were clear that Nvidia generated the highest
-cumulative and average daily returns but also experienced the highest
-volatility. Microsoft showed pretty strong returns with lower volatility
-compared to the rest of the other companies. Overall, this project
-showed the importance of evaluating both risk and return when making
-investment decisions. However, historical performance does not tell the
-whole story so don’t buy shares just based solely on historical
-performance! This project allowed me to apply the data wrangling and
-visualization techniques that I learned throughout the semester to a
-real world financial dataset.
+## Conclusion:
+
+- This project used 13,830 historical stock market observations across
+  five publicly traded companies from 2015-2025. I was able to combine
+  multiple datasets, inspect and clean the data, create new variables,
+  and create four visualizations to compare different stock
+  performances.
+- The results were clear that Nvidia generated the highest cumulative
+  and average daily returns but also experienced the highest volatility.
+  Microsoft showed pretty strong returns with lower volatility compared
+  to the rest of the other companies. Overall, this project showed the
+  importance of evaluating both risk and return when making investment
+  decisions. However, historical performance does not tell the whole
+  story so don’t buy shares just based solely on historical performance!
+  This project allowed me to apply the data wrangling and visualization
+  techniques that I learned throughout the semester to a real world
+  financial dataset.
