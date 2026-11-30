@@ -26,10 +26,31 @@ for stock in stocks:
     df["Ticker"] = stock
     stock_data.append(df)
 combined_data = pd.concat(stock_data, ignore_index = True)
-combined_data.head().to_markdown(index=False)
+combined_data.head()
 ```
 
-    '| Date       |   Close |    High |     Low |    Open |    Volume | Ticker   |\n|:-----------|--------:|--------:|--------:|--------:|----------:|:---------|\n| 2015-01-02 | 24.1534 | 24.6195 | 23.716  | 24.6085 | 212818400 | AAPL     |\n| 2015-01-05 | 23.473  | 24.0032 | 23.2874 | 23.9236 | 257142000 | AAPL     |\n| 2015-01-06 | 23.4752 | 23.7337 | 23.1151 | 23.537  | 263188400 | AAPL     |\n| 2015-01-07 | 23.8044 | 23.9038 | 23.5724 | 23.6828 | 160423600 | AAPL     |\n| 2015-01-08 | 24.719  | 24.7764 | 24.0142 | 24.1313 | 237458000 | AAPL     |'
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+&#10;    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+&#10;    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+|     | Date       | Close     | High      | Low       | Open      | Volume    | Ticker |
+|-----|------------|-----------|-----------|-----------|-----------|-----------|--------|
+| 0   | 2015-01-02 | 24.153404 | 24.619550 | 23.715978 | 24.608503 | 212818400 | AAPL   |
+| 1   | 2015-01-05 | 23.472965 | 24.003178 | 23.287392 | 23.923646 | 257142000 | AAPL   |
+| 2   | 2015-01-06 | 23.475178 | 23.733656 | 23.115074 | 23.537036 | 263188400 | AAPL   |
+| 3   | 2015-01-07 | 23.804354 | 23.903768 | 23.572385 | 23.682846 | 160423600 | AAPL   |
+| 4   | 2015-01-08 | 24.718964 | 24.776404 | 24.014222 | 24.131312 | 237458000 | AAPL   |
+
+</div>
 
 \#Before conducting the analysis portion, I want to find the dimensions,
 data types, missing values, and the number of observations for each
@@ -96,16 +117,31 @@ combined_data["Year"] = combined_data["Date"].dt.year
 combined_data["Month"] = combined_data["Date"].dt.month
 combined_data["Daily_Return"] = combined_data.groupby("Ticker")["Close"].pct_change() * 100
 combined_data["Daily_Range"] = combined_data["High"] - combined_data["Low"]
-print(combined_data.head().to_markdown(index=False))
+combined_data.head()
 ```
 
-    | Date                |   Close |    High |     Low |    Open |    Volume | Ticker   |   Year |   Month |   Daily_Return |   Daily_Range |
-    |:--------------------|--------:|--------:|--------:|--------:|----------:|:---------|-------:|--------:|---------------:|--------------:|
-    | 2015-01-02 00:00:00 | 24.1534 | 24.6195 | 23.716  | 24.6085 | 212818400 | AAPL     |   2015 |       1 |   nan          |      0.903572 |
-    | 2015-01-05 00:00:00 | 23.473  | 24.0032 | 23.2874 | 23.9236 | 257142000 | AAPL     |   2015 |       1 |    -2.81716    |      0.715787 |
-    | 2015-01-06 00:00:00 | 23.4752 | 23.7337 | 23.1151 | 23.537  | 263188400 | AAPL     |   2015 |       1 |     0.00942584 |      0.618582 |
-    | 2015-01-07 00:00:00 | 23.8044 | 23.9038 | 23.5724 | 23.6828 | 160423600 | AAPL     |   2015 |       1 |     1.40223    |      0.331383 |
-    | 2015-01-08 00:00:00 | 24.719  | 24.7764 | 24.0142 | 24.1313 | 237458000 | AAPL     |   2015 |       1 |     3.8422     |      0.762182 |
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+&#10;    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+&#10;    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+|  | Date | Close | High | Low | Open | Volume | Ticker | Year | Month | Daily_Return | Daily_Range |
+|----|----|----|----|----|----|----|----|----|----|----|----|
+| 0 | 2015-01-02 | 24.153404 | 24.619550 | 23.715978 | 24.608503 | 212818400 | AAPL | 2015 | 1 | NaN | 0.903572 |
+| 1 | 2015-01-05 | 23.472965 | 24.003178 | 23.287392 | 23.923646 | 257142000 | AAPL | 2015 | 1 | -2.817156 | 0.715787 |
+| 2 | 2015-01-06 | 23.475178 | 23.733656 | 23.115074 | 23.537036 | 263188400 | AAPL | 2015 | 1 | 0.009426 | 0.618582 |
+| 3 | 2015-01-07 | 23.804354 | 23.903768 | 23.572385 | 23.682846 | 160423600 | AAPL | 2015 | 1 | 1.402230 | 0.331383 |
+| 4 | 2015-01-08 | 24.718964 | 24.776404 | 24.014222 | 24.131312 | 237458000 | AAPL | 2015 | 1 | 3.842196 | 0.762182 |
+
+</div>
 
 ## Exploratory Data Analysis
 

@@ -20,7 +20,7 @@ for stock in stocks:
     df["Ticker"] = stock
     stock_data.append(df)
 combined_data = pd.concat(stock_data, ignore_index = True)
-combined_data.head().to_markdown(index=False)
+combined_data.head()
 ```
 
 #Before conducting the analysis portion, I want to find the dimensions, data types, missing values, and the number of observations for each company.
@@ -47,7 +47,7 @@ combined_data["Year"] = combined_data["Date"].dt.year
 combined_data["Month"] = combined_data["Date"].dt.month
 combined_data["Daily_Return"] = combined_data.groupby("Ticker")["Close"].pct_change() * 100
 combined_data["Daily_Range"] = combined_data["High"] - combined_data["Low"]
-print(combined_data.head().to_markdown(index=False))
+combined_data.head()
 ```
 
 
