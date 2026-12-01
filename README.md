@@ -3,7 +3,7 @@ Caden Capomaccio
 
 ## Overview
 
-This project shows the historical stock market performanbce scross fiver
+This project shows the historical stock market performanbce across five
 publicly traded companies: Apple, Microsoft, Nvidia, Amazon, and
 JPMorgan Chase. This objective is to use what I’ve learned in data
 wrangling and visualization techniques in Python to analyze historical

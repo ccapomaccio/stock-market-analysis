@@ -5,7 +5,7 @@ format: gfm
 ---
 
 ## Overview
-This project shows the historical stock market performanbce scross fiver publicly traded companies: Apple, Microsoft, Nvidia, Amazon, and JPMorgan Chase. This objective is to use what I've learned in data wrangling and visualization techniques in Python to analyze historical stock prices, daily returns, trading volume, and volatility from 2015-2025.
+As someone who is very interested in the financial markets and investing - I wanted to explore how stock market data can be used to understand investments, risk, and market trends. This project shows the historical stock market performanbce across five publicly traded companies: Apple, Microsoft, Nvidia, Amazon, and JPMorgan Chase. The objective is to use what I've learned in data wrangling and visualization techniques in Python to analyze historical stock prices, daily returns, trading volume, and volatility from 2015-2025.
 
 ## Data Wrangling - Combining Data and Importing Data
 The five stock datasets are imported using pandas. A ticker column is then added to identify each company before combining the datasets into a single DataFrame.
@@ -70,7 +70,7 @@ summary.round(3)
 ## Data Visualization
 #I will create four visualizations to compare the five stocks: Cumulative investment returns, average daily returns, stock volatility, and then the correlation between stock returns. 
 
-## Nvidia outperformed the other four companies between 2015-2025. The inital investment of $100 in Nvidia grew to about $39,000 by the end of 2025. Although the other companies also experienced some growth, Nvidias incrase demonstrates its exceptional historical performance.
+## Nvidia outperformed the other four companies between 2015-2025. The inital investment of $100 in Nvidia grew to about $39,000 by the end of 2025. Although the other companies also experienced some growth, Nvidias increase demonstrates its exceptional historical performance.
 
 ```{python}
 combined_data["Investment_Value"] = combined_data.groupby("Ticker")["Close"].transform(lambda x: x/x.iloc[0] * 100)
