@@ -24,6 +24,9 @@ combined_data.head()
 ```
 
 #Before conducting the analysis portion, I want to find the dimensions, data types, missing values, and the number of observations for each company.
+
+
+
 ```{python}
 print("Dataset dimensions:")
 print(combined_data.shape)
