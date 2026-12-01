@@ -6,7 +6,7 @@ Caden Capomaccio
 As someone who is very interested in the financial markets and
 investing - I wanted to explore how stock market data can be used to
 understand investments, risk, and market trends. This project shows the
-historical stock market performanbce across five publicly traded
+historical stock market performance across five publicly traded
 companies: Apple, Microsoft, Nvidia, Amazon, and JPMorgan Chase. The
 objective is to use what I’ve learned in data wrangling and
 visualization techniques in Python to analyze historical stock prices,
