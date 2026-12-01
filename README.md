@@ -30,17 +30,7 @@ combined_data.head()
 ```
 
 <div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-&#10;    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-&#10;    .dataframe thead th {
-        text-align: right;
-    }
-</style>
+
 
 |     | Date       | Close     | High      | Low       | Open      | Volume    | Ticker |
 |-----|------------|-----------|-----------|-----------|-----------|-----------|--------|
@@ -52,9 +42,7 @@ combined_data.head()
 
 </div>
 
-\#Before conducting the analysis portion, I want to find the dimensions,
-data types, missing values, and the number of observations for each
-company.
+#Before conducting the analysis portion, I want to find the dimensions, data types, missing values, and the number of observations for each company.
 
 ``` python
 print("Dataset dimensions:")
@@ -106,7 +94,7 @@ print(combined_data.duplicated().sum())
 
 ## Data Cleaning
 
-I will convert the Date column to a datetime format, sort the
+#I will convert the Date column to a datetime format, sort the
 observations by company and data, and then create additional variables
 to analyze stock performance.
 
@@ -119,19 +107,9 @@ combined_data["Daily_Return"] = combined_data.groupby("Ticker")["Close"].pct_cha
 combined_data["Daily_Range"] = combined_data["High"] - combined_data["Low"]
 combined_data.head()
 ```
-
 <div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-&#10;    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-&#10;    .dataframe thead th {
-        text-align: right;
-    }
-</style>
+
+
 
 |  | Date | Close | High | Low | Open | Volume | Ticker | Year | Month | Daily_Return | Daily_Range |
 |----|----|----|----|----|----|----|----|----|----|----|----|
@@ -156,18 +134,7 @@ summary = combined_data.groupby("Ticker").agg(
 summary.round(3)
 ```
 
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-&#10;    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-&#10;    .dataframe thead th {
-        text-align: right;
-    }
-</style>
+
 
 |  | Average_Daily_Return | Volatility | Average_Volume | Highest_Price | Lowest_Price |
 |----|----|----|----|----|----|
@@ -182,7 +149,7 @@ summary.round(3)
 
 ## Data Visualization
 
-\#I will create four visualizations to compare the five stocks:
+#I will create four visualizations to compare the five stocks:
 Cumulative investment returns, average daily returns, stock volatility,
 and then the correlation between stock returns.
 
