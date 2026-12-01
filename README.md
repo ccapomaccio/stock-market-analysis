@@ -3,12 +3,14 @@ Caden Capomaccio
 
 ## Overview
 
-This project shows the historical stock market performanbce across five
-publicly traded companies: Apple, Microsoft, Nvidia, Amazon, and
-JPMorgan Chase. This objective is to use what I’ve learned in data
-wrangling and visualization techniques in Python to analyze historical
-stock prices, daily returns, trading volume, and volatility from
-2015-2025.
+As someone who is very interested in the financial markets and
+investing - I wanted to explore how stock market data can be used to
+understand investments, risk, and market trends. This project shows the
+historical stock market performanbce across five publicly traded
+companies: Apple, Microsoft, Nvidia, Amazon, and JPMorgan Chase. The
+objective is to use what I’ve learned in data wrangling and
+visualization techniques in Python to analyze historical stock prices,
+daily returns, trading volume, and volatility from 2015-2025.
 
 ## Data Wrangling - Combining Data and Importing Data
 
@@ -30,7 +32,17 @@ combined_data.head()
 ```
 
 <div>
-
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+&#10;    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+&#10;    .dataframe thead th {
+        text-align: right;
+    }
+</style>
 
 |     | Date       | Close     | High      | Low       | Open      | Volume    | Ticker |
 |-----|------------|-----------|-----------|-----------|-----------|-----------|--------|
@@ -42,7 +54,9 @@ combined_data.head()
 
 </div>
 
-#Before conducting the analysis portion, I want to find the dimensions, data types, missing values, and the number of observations for each company.
+\#Before conducting the analysis portion, I want to find the dimensions,
+data types, missing values, and the number of observations for each
+company.
 
 ``` python
 print("Dataset dimensions:")
@@ -94,7 +108,7 @@ print(combined_data.duplicated().sum())
 
 ## Data Cleaning
 
-#I will convert the Date column to a datetime format, sort the
+I will convert the Date column to a datetime format, sort the
 observations by company and data, and then create additional variables
 to analyze stock performance.
 
@@ -107,9 +121,19 @@ combined_data["Daily_Return"] = combined_data.groupby("Ticker")["Close"].pct_cha
 combined_data["Daily_Range"] = combined_data["High"] - combined_data["Low"]
 combined_data.head()
 ```
+
 <div>
-
-
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+&#10;    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+&#10;    .dataframe thead th {
+        text-align: right;
+    }
+</style>
 
 |  | Date | Close | High | Low | Open | Volume | Ticker | Year | Month | Daily_Return | Daily_Range |
 |----|----|----|----|----|----|----|----|----|----|----|----|
@@ -134,7 +158,18 @@ summary = combined_data.groupby("Ticker").agg(
 summary.round(3)
 ```
 
-
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+&#10;    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+&#10;    .dataframe thead th {
+        text-align: right;
+    }
+</style>
 
 |  | Average_Daily_Return | Volatility | Average_Volume | Highest_Price | Lowest_Price |
 |----|----|----|----|----|----|
@@ -149,11 +184,11 @@ summary.round(3)
 
 ## Data Visualization
 
-#I will create four visualizations to compare the five stocks:
+\#I will create four visualizations to compare the five stocks:
 Cumulative investment returns, average daily returns, stock volatility,
 and then the correlation between stock returns.
 
-## Nvidia outperformed the other four companies between 2015-2025. The inital investment of \$100 in Nvidia grew to about \$39,000 by the end of 2025. Although the other companies also experienced some growth, Nvidias incrase demonstrates its exceptional historical performance.
+## Nvidia outperformed the other four companies between 2015-2025. The inital investment of \$100 in Nvidia grew to about \$39,000 by the end of 2025. Although the other companies also experienced some growth, Nvidias increase demonstrates its exceptional historical performance.
 
 ``` python
 combined_data["Investment_Value"] = combined_data.groupby("Ticker")["Close"].transform(lambda x: x/x.iloc[0] * 100)
