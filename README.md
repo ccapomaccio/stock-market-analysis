@@ -32,17 +32,7 @@ combined_data.head()
 ```
 
 <div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-&#10;    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-&#10;    .dataframe thead th {
-        text-align: right;
-    }
-</style>
+
 
 |     | Date       | Close     | High      | Low       | Open      | Volume    | Ticker |
 |-----|------------|-----------|-----------|-----------|-----------|-----------|--------|
@@ -123,17 +113,7 @@ combined_data.head()
 ```
 
 <div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-&#10;    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-&#10;    .dataframe thead th {
-        text-align: right;
-    }
-</style>
+
 
 |  | Date | Close | High | Low | Open | Volume | Ticker | Year | Month | Daily_Return | Daily_Range |
 |----|----|----|----|----|----|----|----|----|----|----|----|
@@ -159,17 +139,7 @@ summary.round(3)
 ```
 
 <div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-&#10;    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-&#10;    .dataframe thead th {
-        text-align: right;
-    }
-</style>
+
 
 |  | Average_Daily_Return | Volatility | Average_Volume | Highest_Price | Lowest_Price |
 |----|----|----|----|----|----|
